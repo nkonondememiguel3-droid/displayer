@@ -1,17 +1,18 @@
-#include "state.h"
 #include "terminal.h"
 #include <ctype.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <termios.h>
 #include <unistd.h>
 
-int main(int argc, char **argv) {
+int main(__attribute__((unused)) int argc,
+         __attribute__((unused)) char **argv) {
 
-  _State_ state = {0};
-  enableRawMode(state.originalTerminalState);
+  struct termios originalTerminal;
+  enableRawMode(&originalTerminal);
 
   char c;
-  while (read(STDIN_FILENO, &c, 1) == 1 && c != 'q') {
+  while ((read(STDIN_FILENO, &c, 1) == 1) && (c != 'q')) {
     if (iscntrl(c)) {
       printf("%d\r\n", c);
     } else {
@@ -19,5 +20,6 @@ int main(int argc, char **argv) {
     }
   }
 
+  disableRawMode(&originalTerminal);
   return EXIT_SUCCESS;
 }
