@@ -1,3 +1,4 @@
+#include "state.h"
 #include "terminal.h"
 #include <ctype.h>
 #include <stdio.h>
@@ -8,8 +9,10 @@
 int main(__attribute__((unused)) int argc,
          __attribute__((unused)) char **argv) {
 
-  struct termios originalTerminal;
-  enableRawMode(&originalTerminal);
+  State state = {};
+
+  /* struct termios originalTerminal; */
+  enableRawMode(&state.originalTerminal);
 
   char c;
   while ((read(STDIN_FILENO, &c, 1) == 1) && (c != 'q')) {
@@ -20,6 +23,6 @@ int main(__attribute__((unused)) int argc,
     }
   }
 
-  disableRawMode(&originalTerminal);
+  disableRawMode(&state.originalTerminal);
   return EXIT_SUCCESS;
 }

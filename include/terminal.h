@@ -4,10 +4,6 @@
 #include <termios.h>
 #include <unistd.h>
 
-typedef struct {
-  struct termios originalTerminal;
-} State;
-
 // getting the original terminal from the state of the program.
 void enableRawMode(struct termios* origin);
 void disableRawMode(const struct termios* origin);
