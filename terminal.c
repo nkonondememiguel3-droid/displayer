@@ -11,16 +11,16 @@ void enableRawMode(struct termios *origin) {
   if (tcgetattr(STDIN_FILENO, origin) < 0)
     die("tcgetattr");
 
-  struct termios termios_p = *origin;
+  struct termios tempTermios = *origin;
 
-  termios_p.c_iflag &=
+  tempTermios.c_iflag &=
       ~(IGNBRK | BRKINT | PARMRK | ISTRIP | INLCR | IGNCR | ICRNL | IXON);
-  termios_p.c_oflag &= ~OPOST;
-  termios_p.c_lflag &= ~(ECHO | ECHONL | ICANON | ISIG | IEXTEN);
-  termios_p.c_cflag &= ~(CSIZE | PARENB);
-  termios_p.c_cflag |= CS8;
+  tempTermios.c_oflag &= ~OPOST;
+  tempTermios.c_lflag &= ~(ECHO | ECHONL | ICANON | ISIG | IEXTEN);
+  tempTermios.c_cflag &= ~(CSIZE | PARENB);
+  tempTermios.c_cflag |= CS8;
 
-  if (tcsetattr(STDIN_FILENO, TCSAFLUSH, &termios_p) < 0)
+  if (tcsetattr(STDIN_FILENO, TCSAFLUSH, &tempTermios) < 0)
     die("tcsetattr");
 }
 
@@ -30,6 +30,7 @@ void disableRawMode(const struct termios *origin) {
 }
 
 void die(const char *func) {
+  fprintf(stderr, "error occurred in: ");
   perror(func);
   exit(1);
 }
